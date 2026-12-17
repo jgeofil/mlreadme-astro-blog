@@ -1,6 +1,6 @@
 ---
 export const prerender = true;
-import { getCollection } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
 import { getCachedSortedBlogPosts } from "@utils/collectionCache";
 import General from "../../layouts/General.astro";
 import PostCard from "@components/utilities/PostCard.astro";
@@ -14,16 +14,17 @@ export async function getStaticPaths() {
   ]);
 
   // ⚡ Bolt Optimization: Replace O(N^2) nested loop with O(N) hash map lookup
-  const postsByTag = new Map();
+  const postsByTag = new Map<string, CollectionEntry<"blog">[]>();
   for (const post of allPosts) {
     for (const t of post.data.tags) {
-      if (!postsByTag.has(t.id)) postsByTag.set(t.id, []);
-      postsByTag.get(t.id).push(post);
+      const list = postsByTag.get(t.id) ?? [];
+      list.push(post);
+      postsByTag.set(t.id, list);
     }
   }
 
   return tags.map((tag) => {
-    const posts = postsByTag.get(tag.id) || [];
+    const posts = postsByTag.get(tag.id) ?? [];
 
     return {
       params: { id: tag.id },
