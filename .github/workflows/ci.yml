@@ -1,0 +1,21 @@
+# Add a PR CI workflow running bun install --frozen-lockfile, bun run lint, and bun run build.
+
+on: 
+  pull_request:
+    types: [opened, synchronize]
+  push:
+  workflow_dispatch:
+
+jobs:
+  bun-install:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Bun Runtime
+        uses: antongolub/action-setup-bun@f0b9f339a7ce9ba1174a58484e4dc9bbd6f7b133
+      - name: Bun install
+        run: bun install --frozen-lockfile
+      - name: Bun run lint
+        run: bun run lint
+      - name: Bun run build
+        run: bun run build
+        
