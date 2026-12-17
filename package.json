@@ -73,5 +73,6 @@
     "utf-8-validate",
     "workerd",
     "yarn"
-  ]
+  ],
+  "packageManager": "bun@1.4.4"
 }
