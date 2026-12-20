@@ -10,6 +10,7 @@ export default defineConfig({
     site: 'https://mlread.me',
     adapter: cloudflare(),
     output: 'static',
+    session: false,
     server: { port: 3000, host: true },
     integrations: [mdx(), sitemap(), tailwind(
         { applyBaseStyles: false, configFile: "./config/tailwind.config.js" }
