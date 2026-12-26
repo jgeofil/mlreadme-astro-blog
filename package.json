@@ -48,7 +48,7 @@
     "@playwright/test": "^1.65.0",
     "@types/bun": "^1.4.4",
     "@types/lodash": "^4.17.28",
-    "@vitejs/plugin-react": "^6.2.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "autoprefixer": "10",
     "cf": "^1.0.0-beta.28",
     "cssnano": "^9.9.0",
