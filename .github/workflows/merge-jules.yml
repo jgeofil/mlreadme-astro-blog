@@ -25,7 +25,7 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - uses: bobvanderlinden/combine-pull-requests@86bb841267b2d5d8fb8513e9a0f0ce1fc4143a50
+      - uses: bobvanderlinden/combine-pull-requests@505d442a5e7ed578912a5e6276c10439425153d7 # v4
         with:
           label: merge
           repo-token: ${{ secrets.GITHUB_TOKEN }}
