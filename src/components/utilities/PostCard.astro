@@ -28,11 +28,15 @@ const [postTags, section] = await Promise.all([
 
   <div class="p-6">
     <div>
-      <a href={`/sections/${section.id}`} class="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
-        <span class="text-xs font-light uppercase text-blue-600"
-          >{section.data.name}</span
-        >
-      </a>
+      {
+        section && (
+          <a href={`/sections/${section.id}`} class="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+            <span class="text-xs font-light uppercase text-blue-600"
+              >{section.data.name}</span
+            >
+          </a>
+        )
+      }
       <a
         href={`/blog/${id}/`}
         class:list={[
