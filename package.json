@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/cloudflare": "^14.4.6",
+    "@astrojs/cloudflare": "^14.4.11",
     "@astrojs/mdx": "^8.1.3",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
@@ -48,7 +48,7 @@
     "@playwright/test": "^1.65.0",
     "@types/bun": "^1.4.4",
     "@types/lodash": "^4.17.27",
-    "@vitejs/plugin-react": "^6.2.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "autoprefixer": "10",
     "cf": "^1.0.0-beta.28",
     "cssnano": "^9.9.0",
