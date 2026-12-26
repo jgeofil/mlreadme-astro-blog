@@ -1,7 +1,6 @@
 import {
   defineCollection,
   reference,
-  type CollectionEntry,
 } from "astro:content";
 import { z } from "astro/zod";
 import { file } from "astro/loaders";
@@ -45,7 +44,13 @@ const tags = defineCollection({
   }),
 });
 
-const parseNames = (sections: CollectionEntry<"sections">[]) => {
+interface RawSection {
+  id: string;
+  description: string;
+  parent?: string;
+}
+
+const parseNames = (sections: RawSection[]) => {
   return sections.map((section) => ({
     ...section, // Copy existing properties
     name: _.startCase(section.id.replace("-", " ")), // Add the 'name' property
