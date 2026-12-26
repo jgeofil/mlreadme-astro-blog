@@ -1,6 +1,6 @@
 ---
 export const prerender = true;
-import { getCollection } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
 import { getCachedSortedBlogPosts } from "@utils/collectionCache";
 import General from "../../layouts/General.astro";
 import Section from "../../components/base/Section.astro";
@@ -16,32 +16,34 @@ export async function getStaticPaths() {
   ]);
 
   // ⚡ Bolt Optimization: Replace O(N^2) nested loops with O(N) hash map lookups
-  const postsBySection = new Map();
+  const postsBySection = new Map<string, CollectionEntry<"blog">[]>();
   for (const post of allPosts) {
     const secId = post.data.sections.id;
-    if (!postsBySection.has(secId)) postsBySection.set(secId, []);
-    postsBySection.get(secId).push(post);
+    const list = postsBySection.get(secId) ?? [];
+    list.push(post);
+    postsBySection.set(secId, list);
   }
 
   for (const posts of postsBySection.values()) {
     posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
   }
 
-  const childrenByParent = new Map();
+  const childrenByParent = new Map<string, CollectionEntry<"sections">[]>();
   for (const section of allSections) {
     if (section.data.parent) {
-      if (!childrenByParent.has(section.data.parent))
-        childrenByParent.set(section.data.parent, []);
-      childrenByParent.get(section.data.parent).push(section);
+      const parentId = section.data.parent.id;
+      const list = childrenByParent.get(parentId) ?? [];
+      list.push(section);
+      childrenByParent.set(parentId, list);
     }
   }
 
   return allSections.map((section) => {
     // Get child sections
-    const childSections = childrenByParent.get(section.id) || [];
+    const childSections = childrenByParent.get(section.id) ?? [];
 
     // Get blog posts for this section
-    const sectionPosts = postsBySection.get(section.id) || [];
+    const sectionPosts = postsBySection.get(section.id) ?? [];
 
     return {
       params: { id: section.id },
