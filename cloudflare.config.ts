@@ -1,19 +1,17 @@
-import { bindings, defineConfig, defineWorker } from "cf/config";
+import { bindings, defineConfig } from "cf/config";
 
 export default defineConfig({
-  worker: defineWorker({
-    name: "blog",
-    entrypoint: "vinext/server/fetch-handler",
-    compatibilityDate: "2026-11-09",
-    compatibilityFlags: ["nodejs_compat"],
-    assets: {
-      htmlHandling: "none",
-      notFoundHandling: "none",
-      runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*"],
+  worker: {
+    name: "mlreadme-astro-blog",
+    compatibilityDate: "2026-11-01",
+    compatibilityFlags: ["global_fetch_strictly_public"],
+    entrypoint: "@astrojs/cloudflare/entrypoints/server",
+    observability: {
+      enabled: true,
     },
     env: {
       ASSETS: bindings.assets(),
       IMAGES: bindings.images(),
     },
-  }),
+  },
 });

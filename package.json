@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "dev",
-    "clean": "rm -rf .astro dist",
+    "clean": "rm -rf .astro dist .cloudflare/output",
     "build": "bun clean  && astro build",
     "build:css": "NODE_ENV=production tailwindcss -o src/tailwind.css -m",
     "preview": "astro preview",
@@ -16,11 +16,7 @@
     "check": "format && lint",
     "test": "playwright test",
     "test:ui": "playwright test --ui",
-    "dev:vinext": "vite dev --port 3001",
-    "build:vinext": "vite build",
-    "start:vinext": "vite preview",
-    "deploy:vinext": "vinext-cloudflare deploy",
-    "generate-types": "wrangler types"
+    "generate-types": "cf workers types"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -31,7 +27,6 @@
     "@astrojs/ts-plugin": "^1.10.12",
     "@supabase/supabase-js": "^2.121.0",
     "@types/fetch-meta-tags": "^1.1.0",
-    "@vinext/cloudflare": "^1.5.1",
     "astro": "^7.5.3",
     "bufferutil": "^4.2.0",
     "fetch-meta-tags": "^1.1.0",
@@ -39,18 +34,16 @@
     "lodash": "^4.18.1",
     "sharp": "^0.35.5",
     "toml": "^5.0.1",
-    "utf-8-validate": "^6.0.6",
-    "wrangler": "^4.158.0"
+    "utf-8-validate": "^6.0.6"
   },
   "devDependencies": {
     "@astrojs/tailwind": "6.0.2",
-    "@cloudflare/vite-plugin": "^2.0.0-beta.v.12",
+    "@cloudflare/vite-plugin": "^2.2.3",
     "@playwright/test": "^1.65.0",
     "@types/bun": "^1.4.4",
     "@types/lodash": "^4.17.27",
-    "@vitejs/plugin-react": "^6.4.0",
     "autoprefixer": "10",
-    "cf": "^1.0.0-beta.28",
+    "cf": "^1.4.0",
     "cssnano": "^9.9.0",
     "postcss": "^8.5.32",
     "postcss-import": "^17.0.1",
@@ -60,7 +53,6 @@
     "tailwindcss": "3",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.3",
-    "vinext": "^1.4.4",
     "vite": "^8.4.6"
   },
   "trustedDependencies": [
