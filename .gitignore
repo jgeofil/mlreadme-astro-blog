@@ -39,5 +39,5 @@ hyperui/**
 .envrc
 
 package-lock.json
-.vinext/
+.wrangler/
 .cloudflare/
