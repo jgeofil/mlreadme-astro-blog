@@ -1,8 +1,8 @@
 {
   "name": "@mlreadme/blog",
-  "type": "module",
   "version": "0.9.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "astro dev",
     "start": "dev",
@@ -16,7 +16,8 @@
     "check": "format && lint",
     "test": "playwright test",
     "test:ui": "playwright test --ui",
-    "generate-types": "cf workers types"
+    "generate-types": "cf workers types",
+    "prepare": "vp config"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -53,18 +54,21 @@
     "tailwindcss": "3",
     "ts-node": "^10.9.2",
     "typescript": "^6.0.3",
-    "vite": "^8.4.6"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
+    "vite-plus": "1.12.0"
   },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000"
+  },
+  "packageManager": "bun@1.4.4",
   "trustedDependencies": [
     "@parcel/watcher",
     "@sentry/cli",
-
     "bufferutil",
     "esbuild",
     "sharp",
     "utf-8-validate",
     "workerd",
     "yarn"
-  ],
-  "packageManager": "bun@1.4.4"
+  ]
 }
